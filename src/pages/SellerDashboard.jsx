@@ -1108,6 +1108,102 @@ function SellerDashboard() {
                 )}
 
 
+                {/* EDIT WEBSITE MODAL */}
+                {editingWebsite && (
+                    <div className="seller-modal-overlay">
+                        <div className="seller-edit-modal">
+
+                            <h2>Edit Website</h2>
+                            <p>Update your website listing details.</p>
+
+                            <div className="seller-edit-field">
+                                <label>Website Name</label>
+                                <input
+                                    type="text"
+                                    value={editForm.name}
+                                    onChange={(e) =>
+                                        setEditForm({
+                                            ...editForm,
+                                            name: e.target.value
+                                        })
+                                    }
+                                />
+                            </div>
+
+                            <div className="seller-edit-field">
+                                <label>Category</label>
+                                <input
+                                    type="text"
+                                    value={editForm.category}
+                                    onChange={(e) =>
+                                        setEditForm({
+                                            ...editForm,
+                                            category: e.target.value
+                                        })
+                                    }
+                                />
+                            </div>
+
+                            <div className="seller-edit-field">
+                                <label>Price</label>
+                                <input
+                                    type="text"
+                                    value={editForm.price}
+                                    onChange={(e) =>
+                                        setEditForm({
+                                            ...editForm,
+                                            price: e.target.value
+                                        })
+                                    }
+                                />
+                            </div>
+
+                            <div className="seller-edit-field">
+                                <label>Status</label>
+                                <select
+                                    value={editForm.status}
+                                    onChange={(e) =>
+                                        setEditForm({
+                                            ...editForm,
+                                            status: e.target.value
+                                        })
+                                    }
+                                >
+                                    <option value="Active">Active</option>
+                                    <option value="Pending">Pending</option>
+                                </select>
+                            </div>
+
+                            <div className="seller-modal-actions">
+                                <button
+                                    className="seller-cancel-btn"
+                                    onClick={() => setEditingWebsite(null)}
+                                >
+                                    Cancel
+                                </button>
+
+                                <button
+                                    className="seller-edit-save"
+                                    onClick={() => {
+                                        setWebsites(prev =>
+                                            prev.map(item =>
+                                                item === editingWebsite
+                                                    ? { ...item, ...editForm }
+                                                    : item
+                                            )
+                                        );
+
+                                        setEditingWebsite(null);
+                                    }}
+                                >
+                                    Save Changes
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                )}
+
 
             </main>
 

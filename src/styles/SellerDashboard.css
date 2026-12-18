@@ -1493,3 +1493,53 @@
         width: 100%;
     }
 }
+
+
+.seller-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px;
+}
+
+.seller-edit-modal {
+    background: #fff;
+    width: 100%;
+    max-width: 480px;
+    padding: 30px;
+    border-radius: 16px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.seller-edit-modal h2 {
+    margin-bottom: 8px;
+}
+
+.seller-edit-modal>p {
+    margin-bottom: 24px;
+    color: #777;
+}
+
+.seller-edit-modal .seller-edit-field {
+    margin-bottom: 16px;
+}
+
+.seller-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.seller-cancel-btn {
+    padding: 12px 20px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 8px;
+    cursor: pointer;
+}

@@ -19,9 +19,9 @@ function Footer() {
                     </p>
 
                     <div className="footer-socials">
-                        <a href="#" aria-label="Instagram">ig</a>
-                        <a href="#" aria-label="LinkedIn">in</a>
-                        <a href="#" aria-label="GitHub">gh</a>
+                        <span aria-label="Instagram">ig</span>
+                        <span aria-label="LinkedIn">in</span>
+                        <span aria-label="GitHub">gh</span>
                     </div>
                 </div>
 
