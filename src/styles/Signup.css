@@ -1,0 +1,755 @@
+* {
+    box-sizing: border-box;
+}
+
+.signup-page {
+    min-height: 100vh;
+    background: #f5f5f0;
+    font-family: Arial, sans-serif;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background */
+
+.signup-background {
+    min-height: 100vh;
+    background: #242424;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.signup-bg-content {
+    max-width: 800px;
+    text-align: center;
+    color: #f5f5f0;
+}
+
+.signup-brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+.signup-brand-icon {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background: #b7c96b;
+    color: #242424;
+    font-size: 24px;
+    font-weight: 800;
+    border-radius: 12px;
+}
+
+.signup-bg-content h1 {
+    font-size: 64px;
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.signup-bg-content h1 span {
+    color: #b7c96b;
+}
+
+.signup-bg-content p {
+    color: #c4c4bc;
+    font-size: 18px;
+}
+
+/* Overlay */
+
+.signup-modal-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 15, 15, 0.55);
+    backdrop-filter: blur(5px);
+}
+
+/* Modal */
+
+.role-modal {
+    width: 100%;
+    max-width: 650px;
+    background: #f5f5f0;
+    border-radius: 24px;
+    padding: 36px;
+    position: relative;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+    animation: roleModalAnimation 0.3s ease;
+}
+
+@keyframes roleModalAnimation {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.role-modal-close {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    text-decoration: none;
+    color: #242424;
+    font-size: 28px;
+    font-weight: 400;
+    transition: 0.2s;
+}
+
+.role-modal-close:hover {
+    color: #8d9f43;
+}
+
+.role-modal-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #242424;
+    margin-bottom: 28px;
+}
+
+.role-modal-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.role-modal-heading h2 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #242424;
+    margin-bottom: 10px;
+}
+
+.role-modal-heading p {
+    font-size: 15px;
+    color: #77776f;
+}
+
+/* Role Cards */
+
+.role-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.role-card {
+    width: 100%;
+    background: #fff;
+    border: 1px solid #e3e3dc;
+    border-radius: 18px;
+    padding: 25px 22px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.25s ease;
+    color: #242424;
+}
+
+.role-card:hover {
+    transform: translateY(-5px);
+    border-color: #b7c96b;
+    box-shadow: 0 12px 30px rgba(36, 36, 36, 0.08);
+}
+
+.role-card.selected {
+    border: 2px solid #b7c96b;
+    background: #f8faef;
+    box-shadow: 0 8px 25px rgba(183, 201, 107, 0.2);
+}
+
+.role-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 15px;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.buyer-icon {
+    background: #f0f0e8;
+}
+
+.seller-icon {
+    background: #b7c96b;
+}
+
+.role-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.role-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #77776f;
+    min-height: 48px;
+    margin-bottom: 20px;
+}
+
+.role-card-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 700;
+    color: #242424;
+}
+
+.role-card-action span {
+    font-size: 20px;
+}
+
+/* Continue */
+
+.role-selection-message {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid #e3e3dc;
+    animation: roleModalAnimation 0.25s ease;
+}
+
+.role-selection-message p {
+    color: #55554e;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.role-selection-message p strong {
+    color: #242424;
+}
+
+.role-continue-btn {
+    width: 100%;
+    background: #242424;
+    color: #fff;
+    border: none;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.role-continue-btn:hover {
+    background: #b7c96b;
+    color: #242424;
+}
+
+.role-continue-btn span {
+    margin-left: 8px;
+}
+
+/* Footer */
+
+.role-modal-footer {
+    text-align: center;
+    font-size: 14px;
+    color: #77776f;
+    margin-top: 25px;
+}
+
+.role-modal-footer a {
+    color: #242424;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.role-modal-footer a:hover {
+    color: #8d9f43;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .signup-bg-content h1 {
+        font-size: 40px;
+    }
+
+    .signup-bg-content p {
+        font-size: 15px;
+    }
+
+    .role-modal {
+        padding: 28px 20px;
+        border-radius: 20px;
+    }
+
+    .role-options {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .role-card {
+        padding: 20px;
+    }
+
+    .role-icon {
+        margin-bottom: 12px;
+    }
+
+    .role-card p {
+        min-height: auto;
+    }
+
+    .role-modal-heading h2 {
+        font-size: 26px;
+    }
+}
+
+
+
+
+
+/* Buyer Registration Form */
+
+.signup-modal-overlay {
+    overflow-y: auto;
+}
+
+.role-modal {
+    max-height: 95vh;
+    overflow-y: auto;
+}
+
+.buyer-form-section {
+    animation: roleModalAnimation 0.3s ease;
+}
+
+.signup-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: none;
+    color: #77776f;
+    font-size: 14px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: 0.2s;
+}
+
+.signup-back-btn:hover {
+    color: #242424;
+}
+
+.buyer-heading {
+    margin-bottom: 24px;
+}
+
+.buyer-heading h2 {
+    font-size: 28px;
+}
+
+.buyer-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.buyer-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.buyer-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.buyer-field label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #242424;
+}
+
+.buyer-field input,
+.buyer-field select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #deded6;
+    border-radius: 10px;
+    outline: none;
+    background: #fff;
+    color: #242424;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.buyer-field input:focus,
+.buyer-field select:focus {
+    border-color: #b7c96b;
+    box-shadow: 0 0 0 3px rgba(183, 201, 107, 0.15);
+}
+
+.buyer-field input::placeholder {
+    color: #aaa;
+}
+
+.buyer-terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: #666;
+    line-height: 1.6;
+}
+
+.buyer-terms input {
+    margin-top: 4px;
+    accent-color: #242424;
+}
+
+.buyer-terms a {
+    color: #242424;
+    font-weight: 700;
+}
+
+.buyer-submit-btn {
+    margin-top: 4px;
+}
+
+/* Seller Placeholder */
+
+.seller-placeholder-content {
+    background: #fff;
+    border: 1px solid #e3e3dc;
+    border-radius: 16px;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.seller-placeholder-content>i {
+    font-size: 42px;
+    color: #8d9f43;
+}
+
+.seller-placeholder-content h3 {
+    color: #242424;
+    margin: 15px 0 10px;
+}
+
+.seller-placeholder-content p {
+    color: #77776f;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Form Responsive */
+
+@media (max-width: 600px) {
+    .buyer-form-row {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .role-modal {
+        max-height: 92vh;
+        padding: 25px 20px;
+    }
+
+    .buyer-heading h2 {
+        font-size: 24px;
+    }
+}
+
+
+
+
+/* ================================
+   SELLER MULTI STEP REGISTRATION
+================================ */
+
+.seller-form-section {
+    animation: roleModalAnimation 0.3s ease;
+}
+
+/* Progress */
+
+.seller-progress {
+    margin-bottom: 28px;
+}
+
+.seller-progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #242424;
+    margin-bottom: 12px;
+}
+
+.seller-progress-top span:last-child {
+    color: #77776f;
+}
+
+.seller-progress-track {
+    width: 100%;
+    height: 7px;
+    background: #e5e5df;
+    border-radius: 50px;
+    overflow: hidden;
+}
+
+.seller-progress-fill {
+    height: 100%;
+    background: #b7c96b;
+    border-radius: 50px;
+    transition: width 0.3s ease;
+}
+
+.seller-step-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    gap: 8px;
+}
+
+.seller-step-labels span {
+    font-size: 11px;
+    color: #aaa;
+}
+
+.seller-step-labels span.active {
+    color: #242424;
+    font-weight: 700;
+}
+
+/* Step Content */
+
+.seller-step-content {
+    animation: roleModalAnimation 0.25s ease;
+}
+
+.seller-heading {
+    margin-bottom: 24px;
+}
+
+.seller-heading h2 {
+    font-size: 28px;
+}
+
+/* Seller Form Layout */
+
+.seller-form-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.seller-form-section .buyer-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 0;
+}
+
+.seller-form-section .buyer-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 0 0 6px;
+}
+
+/* Fix spacing after two-column rows */
+.seller-form-section .buyer-form-row+.buyer-field {
+    margin-top: 6px;
+}
+
+/* Inputs */
+
+.seller-form-section .buyer-field input,
+.seller-form-section .buyer-field select,
+.seller-step-content textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #deded6;
+    border-radius: 10px;
+    background: #fff;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    color: #242424;
+    transition: 0.2s;
+}
+
+.seller-form-section .buyer-field input:focus,
+.seller-form-section .buyer-field select:focus,
+.seller-step-content textarea:focus {
+    border-color: #b7c96b;
+    box-shadow: 0 0 0 3px rgba(183, 201, 107, 0.15);
+}
+
+.seller-form-section .buyer-field input::placeholder {
+    color: #aaa;
+}
+
+.seller-step-content textarea {
+    resize: vertical;
+}
+
+
+.seller-form-section .buyer-field label {
+    display: block;
+    margin-top: 15px;
+}
+
+/* Skills */
+
+
+.seller-skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.seller-skill {
+    border: 1px solid #deded6;
+    background: #fff;
+    color: #55554e;
+    border-radius: 9px;
+    padding: 10px 13px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.seller-skill:hover {
+    border-color: #b7c96b;
+}
+
+.seller-skill.selected {
+    background: #eef2dc;
+    border-color: #b7c96b;
+    color: #242424;
+    font-weight: 700;
+}
+
+.seller-skill i {
+    margin-right: 5px;
+}
+
+/* Seller Agreements */
+
+.seller-agreement-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background: #fff;
+    border: 1px solid #e3e3dc;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 22px;
+}
+
+.seller-agreement-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.seller-agreement-item>i {
+    font-size: 22px;
+    color: #8d9f43;
+    margin-top: 3px;
+}
+
+.seller-agreement-item h4 {
+    font-size: 14px;
+    color: #242424;
+    margin-bottom: 6px;
+}
+
+.seller-agreement-item p {
+    color: #77776f;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Final Agreement Checkboxes */
+
+.seller-final-checkboxes {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.seller-final-checkboxes label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #55554e;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.seller-final-checkboxes input {
+    margin-top: 4px;
+    accent-color: #242424;
+}
+
+/* Navigation Buttons */
+
+.seller-form-buttons {
+    margin-top: 22px;
+}
+
+.seller-form-buttons .role-continue-btn {
+    width: 100%;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .seller-step-labels span {
+        font-size: 10px;
+    }
+
+    .seller-heading h2 {
+        font-size: 24px;
+    }
+
+    .seller-agreement-card {
+        padding: 16px;
+    }
+
+    .seller-skill {
+        font-size: 12px;
+        padding: 9px 11px;
+    }
+
+    .seller-form-section .buyer-form-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
